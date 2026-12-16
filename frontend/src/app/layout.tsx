@@ -1,0 +1,45 @@
+import type { Metadata, Viewport } from "next";
+import { Cormorant_Garamond, Jost } from "next/font/google";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { MotionProvider } from "@/components/MotionProvider";
+import "./globals.css";
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"], weight: ["300", "400", "500"], style: ["normal", "italic"], variable: "--font-cormorant",
+});
+const jost = Jost({ subsets: ["latin"], weight: ["300", "400", "500"], variable: "--font-jost" });
+
+const SITE_URL = process.env.SITE_URL ?? "http://localhost:3000";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: { default: "Hervé & Esther — 19 février 2027", template: "%s — Hervé & Esther" },
+  description:
+    "Le mariage d'Hervé & Esther, le vendredi 19 février 2027 à Lubumbashi : cérémonies, programme, dress code, localisation et invitation.",
+  openGraph: {
+    title: "Hervé & Esther — 19 février 2027",
+    description: "Mariage civil, mariage religieux et soirée dansante à Lubumbashi.",
+    locale: "fr_FR",
+    type: "website",
+  },
+};
+
+export const viewport: Viewport = { themeColor: "#fbf7f2", width: "device-width", initialScale: 1 };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="fr" className={`${cormorant.variable} ${jost.variable}`}>
+      <body>
+        <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-ink focus:px-4 focus:py-2 focus:text-cream">
+          Aller au contenu
+        </a>
+        <MotionProvider>
+          <Header />
+          <main id="contenu">{children}</main>
+          <Footer />
+        </MotionProvider>
+      </body>
+    </html>
+  );
+}

@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fbf7f2;
+  --color-ivory: #fffdf8;
+  --color-paper: #f4ede3;
+  --color-ink: #1f1a17;
+  --color-muted: #6b625a;
+  --color-line: #e3d8c8;
+  --color-gold: #a8834a;
+  --color-gold-soft: #d9c4a0;
+  --color-bordeaux: #6d1a36;
+  --color-olive: #6b7445;
+  --color-blush: #f2d7d9;
+  --color-night: #0b0b0c;
+  --color-champagne: #e8d9b5;
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jost), "Jost", system-ui, sans-serif;
+
+  --animate-float: float 9s ease-in-out infinite;
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16.5px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+::selection { background: var(--color-gold-soft); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; border-radius: 2px; }
+
+/* Grain papier très léger pour la profondeur */
+.paper {
+  background-image:
+    radial-gradient(circle at 20% 10%, rgb(255 255 255 / 0.7), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgb(217 196 160 / 0.18), transparent 50%);
+}
+.hairline { height: 1px; background: linear-gradient(90deg, transparent, var(--color-gold-soft), transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

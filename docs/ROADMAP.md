@@ -5,8 +5,8 @@ On ne passe à une phase que lorsque la précédente fonctionne.
 | Phase | Contenu | Statut |
 |---|---|---|
 | **1** | Architecture, base de données, migrations, règles d'intégrité, seed, API publique minimale, tests | ✅ Terminée |
-| 2 | Site public : Next.js, direction « Luxury Editorial » (crème, typographies, détails dorés ; déclinaison noire pour la soirée), accueil, compte à rebours, histoire, cérémonies, programme, dress code, localisation | ⏭ Suivante |
-| 3 | Authentification de l'équipe (Argon2, rôles), génération des invitations (code, jeton, QR, PDF), faire-part animé avec enveloppe | |
+| **2** | Site public : Next.js, direction « Luxury Editorial » (crème, typographies, détails dorés ; déclinaison noire pour la soirée), accueil, compte à rebours, histoire, cérémonies, programme, dress code, localisation, galerie, livre d'or, cadeaux, espace invité (accueil) | ✅ Terminée |
+| 3 | Authentification de l'équipe (Argon2, rôles), génération des invitations (code, jeton, QR, PDF), faire-part animé avec enveloppe | ⏭ Suivante |
 | 4 | RSVP par cérémonie, accompagnateurs, date limite, modification | |
 | 5 | Boissons (sélection, calcul des quantités), plan de salle en glisser-déposer, impression | |
 | 6 | QR codes, scanner mobile, arrivées par cérémonie | |

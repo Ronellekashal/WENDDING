@@ -9,13 +9,15 @@ Elle réunit un site public, des invitations numériques personnalisées (WhatsA
 | Mariage religieux | 12h00 – 14h00 | Temple Chapelle de Vainqueur, Rwashi, route Kiwele | Aucun dress code imposé |
 | Soirée dansante | à partir de 20h00 | Chapiteau Shekinah, Golf Météo | Noir |
 
-**État : phase 1 terminée** (architecture et base de données). Voir [docs/ROADMAP.md](docs/ROADMAP.md).
+**État : phases 1 et 2 terminées** (base de données + site public). Voir [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md) : espaces, rôles, sécurité des invitations, parcours WhatsApp/PDF.
 - [Base de données](docs/DATABASE.md) : schéma, relations, règles d'intégrité.
 - [Feuille de route](docs/ROADMAP.md) : les 10 phases et les décisions en attente.
+- [Mise en ligne](docs/DEPLOIEMENT.md) : publier le site sur Internet.
+- [Site public](frontend/README.md) : pages, photos, textes.
 
 ## Démarrage rapide
 
@@ -26,7 +28,7 @@ cp .env.example .env
 docker compose up --build
 ```
 
-L'API est servie sur http://localhost:8000/docs. Au démarrage, le conteneur applique les migrations et charge les données initiales.
+Le site est servi sur http://localhost:3000 et l'API sur http://localhost:8000/docs. Au démarrage, le conteneur applique les migrations et charge les données initiales.
 
 ### Sans Docker (PostgreSQL 16 local)
 
@@ -38,6 +40,14 @@ export DATABASE_URL=postgresql+psycopg://wedding:wedding@localhost:5432/wedding
 alembic upgrade head
 python -m app.cli seed
 uvicorn app.main:app --reload
+```
+
+### Site public (Next.js)
+
+```bash
+cd frontend
+npm install
+API_URL=http://localhost:8000 npm run dev
 ```
 
 ### Tests
@@ -56,6 +66,7 @@ pytest
 |---|---|
 | `python -m app.cli seed` | Charge les 3 cérémonies, les boissons et les réglages (relançable sans doublons) |
 | `python -m app.cli check-schedule` | Signale les cérémonies qui se chevauchent |
+| `python -m app.cli set-location <slug> <lat> <lng>` | Enregistre les coordonnées vérifiées d'un lieu (active la carte et l'itinéraire) |
 | `alembic upgrade head` / `alembic downgrade base` | Applique / annule les migrations |
 
 ## API disponible (phase 1)
