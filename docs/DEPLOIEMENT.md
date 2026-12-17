@@ -41,7 +41,25 @@ python -m app.cli seed
 
 Variables à définir : `DATABASE_URL`, `SECRET_KEY` (longue et aléatoire), `PUBLIC_BASE_URL` (adresse du site), `CORS_ORIGINS`.
 
-Une fois l'API en ligne, renseigner son adresse dans la variable `API_URL` du site sur Vercel. Les données administrées (lieux vérifiés, textes) apparaissent alors sur le site en moins d'une minute.
+Pour générer une `SECRET_KEY` :
+
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(48))"
+```
+
+⚠️ Ne changez plus la `SECRET_KEY` une fois les invitations envoyées : tous les liens et QR codes deviendraient invalides.
+
+Une fois l'API en ligne, renseigner son adresse dans la variable `API_URL` du site sur Vercel, puis redéployer. Les données administrées (lieux vérifiés, textes) apparaissent alors sur le site en moins d'une minute, et l'espace équipe (`/admin`) s'active.
+
+### Créer les comptes de l'équipe
+
+Depuis le terminal du service API (Render : onglet « Shell ») — le mot de passe est demandé sans s'afficher, jamais tapé dans la commande :
+
+```bash
+python -m app.cli create-user prenom@exemple.com "Prénom Nom" admin
+```
+
+Rôles : `admin` (tout), `coordinator` (invitations), `reception` (accueil, phase 6), `photographer` (galerie, phase 7). Pour changer un mot de passe : `python -m app.cli set-password prenom@exemple.com`.
 
 ## Avant d'annoncer le site
 

@@ -67,9 +67,11 @@ pytest
 | `python -m app.cli seed` | Charge les 3 cérémonies, les boissons et les réglages (relançable sans doublons) |
 | `python -m app.cli check-schedule` | Signale les cérémonies qui se chevauchent |
 | `python -m app.cli set-location <slug> <lat> <lng>` | Enregistre les coordonnées vérifiées d'un lieu (active la carte et l'itinéraire) |
+| `python -m app.cli create-user <email> "<Nom>" <rôle>` | Crée un compte de l'équipe (mot de passe demandé, jamais en argument) |
+| `python -m app.cli set-password <email>` | Change le mot de passe d'un membre |
 | `alembic upgrade head` / `alembic downgrade base` | Applique / annule les migrations |
 
-## API disponible (phase 1)
+## API disponible (phases 1 et 3)
 
 | Route | Description |
 |---|---|
@@ -77,3 +79,8 @@ pytest
 | `GET /api/v1/events` | Les 3 cérémonies (horaires, lieux, thèmes, itinéraire si le lieu est vérifié) |
 | `GET /api/v1/events/{slug}` | Une cérémonie : `mariage-civil`, `mariage-religieux`, `soiree-dansante` |
 | `GET /api/v1/settings/public` | Réglages publics uniquement (jamais les modalités de contribution) |
+| `POST /api/v1/auth/login` · `GET /api/v1/auth/me` | Connexion de l'équipe (session de 12 h) |
+| `GET/POST /api/v1/admin/invitations` | Liste et création des invitations (admin, coordination) |
+| `POST /api/v1/admin/invitations/{id}/regenerate · mark-sent · cancel` | Nouveau lien, marquer envoyée, annuler |
+| `GET /api/v1/admin/invitations/{id}/qr.png · pdf` | QR code et faire-part PDF |
+| `GET /api/v1/invitations/{code}?k=…` (+ `/qr.svg`, `/pdf`) | Faire-part de l'invité, uniquement avec son lien personnel |
