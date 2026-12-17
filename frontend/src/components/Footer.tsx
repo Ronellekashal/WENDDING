@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { NAV } from "@/lib/content";
+import { NAV, PHOTO_CREDIT } from "@/lib/content";
 import { Ornament } from "./ui";
 
 export function Footer() {
@@ -20,6 +20,7 @@ export function Footer() {
           </ul>
         </nav>
         <p className="mt-14 text-[13px] text-cream/45">Avec tout notre amour — merci d&apos;être à nos côtés.</p>
+        <p className="mt-2 text-[12px] text-cream/35">Photographies : {PHOTO_CREDIT}</p>
       </div>
     </footer>
   );

@@ -38,16 +38,33 @@ export default async function Home() {
 
       {/* Notre histoire — extrait */}
       <section className="bg-paper px-5 py-24 sm:px-8 sm:py-32">
-        <Reveal className="mx-auto max-w-3xl text-center">
-          <Eyebrow>Notre histoire</Eyebrow>
-          <blockquote className="font-display mt-6 text-3xl leading-snug font-light sm:text-[2.6rem]">
-            « {STORY[0].text} »
-          </blockquote>
-          <Ornament className="mx-auto mt-10" />
-          <div className="mt-10">
-            <ButtonLink href="/notre-histoire" variant="outline">Lire notre histoire</ButtonLink>
-          </div>
-        </Reveal>
+        <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
+          {PHOTOS.wide && (
+            <Reveal className="relative">
+              <div className="absolute -inset-3 rounded-[2.25rem] border border-gold-soft/60" aria-hidden />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={PHOTOS.wide}
+                alt="Hervé & Esther dans un escalier, enlacés"
+                width={1600}
+                height={1067}
+                loading="lazy"
+                decoding="async"
+                className="relative aspect-[3/2] w-full rounded-[2rem] object-cover shadow-[0_40px_80px_-40px_rgba(60,40,20,0.5)]"
+              />
+            </Reveal>
+          )}
+          <Reveal delay={0.1} className={PHOTOS.wide ? "text-center lg:text-left" : "mx-auto max-w-3xl text-center"}>
+            <Eyebrow>Notre histoire</Eyebrow>
+            <blockquote className="font-display mt-6 text-3xl leading-snug font-light sm:text-[2.4rem]">
+              « {STORY[0].text} »
+            </blockquote>
+            <Ornament className={`mt-10 ${PHOTOS.wide ? "mx-auto lg:mx-0" : "mx-auto"}`} />
+            <div className="mt-10">
+              <ButtonLink href="/notre-histoire" variant="outline">Lire notre histoire</ButtonLink>
+            </div>
+          </Reveal>
+        </div>
       </section>
 
       {/* Programme condensé */}
@@ -74,10 +91,19 @@ export default async function Home() {
       <section className="px-5 pb-24 sm:px-8 sm:pb-32">
         <div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-2">
           <Reveal className="h-full">
-            <Link href="/galerie" className="group flex h-full min-h-80 flex-col justify-end overflow-hidden rounded-[2rem] bg-night p-10 text-cream">
+            <Link href="/galerie" className="group relative isolate flex h-full min-h-96 flex-col justify-end overflow-hidden rounded-[2rem] bg-night p-10 text-cream">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/couple/31.jpg"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 -z-10 h-full w-full object-cover object-[70%_50%] opacity-70 transition duration-1000 ease-out group-hover:scale-105"
+              />
+              <div className="absolute inset-0 -z-10 bg-gradient-to-t from-night via-night/60 to-transparent" aria-hidden />
               <Eyebrow className="text-gold-soft">Souvenirs</Eyebrow>
               <h3 className="font-display mt-2 text-4xl font-light">La galerie</h3>
-              <p className="mt-3 max-w-sm text-cream/70">Photos de couple, préparatifs, cérémonies et soirée : nos albums s&apos;enrichiront au fil des jours.</p>
+              <p className="mt-3 max-w-sm text-cream/70">40 photos de notre séance de couple, en attendant les albums du grand jour.</p>
               <span className="mt-6 text-sm text-gold-soft">Entrer dans la galerie →</span>
             </Link>
           </Reveal>

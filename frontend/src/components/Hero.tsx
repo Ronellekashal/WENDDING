@@ -45,7 +45,7 @@ export function Hero({ tagline, photo }: { tagline: string; photo: string | null
           className="mx-auto w-full max-w-[420px] lg:max-w-[480px]"
         >
           <div className="animate-float">
-            <Portrait src={photo} />
+            <Portrait src={photo} priority />
           </div>
         </motion.div>
       </div>

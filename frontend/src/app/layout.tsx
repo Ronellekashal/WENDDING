@@ -22,7 +22,9 @@ export const metadata: Metadata = {
     description: "Mariage civil, mariage religieux et soirée dansante à Lubumbashi.",
     locale: "fr_FR",
     type: "website",
+    images: [{ url: "/images/og-couple.jpg", width: 1200, height: 630, alt: "Hervé & Esther" }],
   },
+  twitter: { card: "summary_large_image", images: ["/images/og-couple.jpg"] },
 };
 
 export const viewport: Viewport = { themeColor: "#fbf7f2", width: "device-width", initialScale: 1 };

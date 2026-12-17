@@ -1,6 +1,6 @@
 /** Portrait des mariés dans une arche. Sans photo fournie, une illustration élégante la remplace. */
-export function Portrait({ src, alt = "Hervé & Esther", className = "" }: {
-  src: string | null; alt?: string; className?: string;
+export function Portrait({ src, alt = "Hervé & Esther", className = "", position = "50% 22%", priority = false }: {
+  src: string | null; alt?: string; className?: string; position?: string; priority?: boolean;
 }) {
   return (
     <div className={`relative ${className}`}>
@@ -8,7 +8,15 @@ export function Portrait({ src, alt = "Hervé & Esther", className = "" }: {
       <div className="relative aspect-[4/5] overflow-hidden rounded-t-full bg-paper shadow-[0_40px_80px_-40px_rgba(60,40,20,0.45)]">
         {src ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={src} alt={alt} className="h-full w-full object-cover" />
+          <img
+            src={src}
+            alt={alt}
+            className="h-full w-full object-cover"
+            style={{ objectPosition: position }}
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : "auto"}
+            decoding="async"
+          />
         ) : (
           <PortraitPlaceholder />
         )}
