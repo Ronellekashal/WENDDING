@@ -6,7 +6,7 @@
 /** Photos des mariés (fichiers dans /public/images). Mettre null pour revenir à l'illustration. */
 export const PHOTOS: { hero: string | null; story: string | null; invitation: string | null; wide: string | null } = {
   hero: "/images/couple/23.jpg",
-  story: "/images/couple/16.jpg",
+  story: "/images/couple/43.jpg",
   invitation: "/images/couple/20.jpg",
   wide: "/images/couple/37.jpg",
 };
@@ -19,25 +19,29 @@ export type Album = { slug: string; title: string; subtitle: string; photos: Gal
 /** Numéros des photos au format paysage ; toutes les autres sont en portrait (2:3). */
 const LANDSCAPE = new Set([1, 30, 31, 37, 38, 39, 40]);
 
-function photos(from: number, to: number, label: string): GalleryPhoto[] {
-  return Array.from({ length: to - from + 1 }, (_, i) => {
-    const n = from + i;
+/** Esther seule (41) a un format un peu plus étroit. */
+const SIZES: Record<number, [number, number]> = { 41: [1039, 1600] };
+
+function photos(numbers: number[], label: string): GalleryPhoto[] {
+  return numbers.map((n, i) => {
     const id = String(n).padStart(2, "0");
-    const landscape = LANDSCAPE.has(n);
+    const [width, height] = SIZES[n] ?? (LANDSCAPE.has(n) ? [1600, 1067] : [1067, 1600]);
     return {
       src: `/images/couple/${id}.jpg`,
       thumb: `/images/couple/thumbs/${id}.jpg`,
-      width: landscape ? 1600 : 1067,
-      height: landscape ? 1067 : 1600,
-      alt: `Hervé & Esther — ${label}, photo ${i + 1} sur ${to - from + 1}`,
+      width,
+      height,
+      alt: `Hervé & Esther — ${label}, photo ${i + 1} sur ${numbers.length}`,
     };
   });
 }
 
+const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
+
 /** Albums de la séance photo du couple. */
 export const COUPLE_ALBUMS: Album[] = [
-  { slug: "en-noir", title: "En noir", subtitle: "Une rose, un escalier, et nous deux.", photos: photos(21, 40, "séance en noir") },
-  { slug: "en-blanc", title: "En blanc", subtitle: "Complicité, rires et tendresse.", photos: photos(1, 20, "séance en blanc") },
+  { slug: "en-noir", title: "En noir", subtitle: "Une rose, un escalier, et nous deux.", photos: photos([...range(21, 40), 41], "séance en noir") },
+  { slug: "en-blanc", title: "En blanc", subtitle: "Complicité, rires et tendresse.", photos: photos([...range(1, 20), ...range(42, 45)], "séance en blanc") },
 ];
 
 export const STORY_IS_DRAFT = true;

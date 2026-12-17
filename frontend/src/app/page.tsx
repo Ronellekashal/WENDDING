@@ -103,7 +103,7 @@ export default async function Home() {
               <div className="absolute inset-0 -z-10 bg-gradient-to-t from-night via-night/60 to-transparent" aria-hidden />
               <Eyebrow className="text-gold-soft">Souvenirs</Eyebrow>
               <h3 className="font-display mt-2 text-4xl font-light">La galerie</h3>
-              <p className="mt-3 max-w-sm text-cream/70">40 photos de notre séance de couple, en attendant les albums du grand jour.</p>
+              <p className="mt-3 max-w-sm text-cream/70">45 photos de notre séance de couple, en attendant les albums du grand jour.</p>
               <span className="mt-6 text-sm text-gold-soft">Entrer dans la galerie →</span>
             </Link>
           </Reveal>
