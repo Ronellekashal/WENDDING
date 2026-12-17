@@ -21,7 +21,9 @@ class Guest(Base):
     id: Mapped[uuid.UUID] = uuid_pk()
     first_name: Mapped[str] = mapped_column(String(80), nullable=False)
     last_name: Mapped[str] = mapped_column(String(80), nullable=False)
-    # Formule d'adresse sur le faire-part (ex. « Famille Kabeya », « M. et Mme Ilunga »)
+    # Formule d'adresse sur le faire-part (ex. « Famille Kabeya », « M. et Mme Ilunga ») — prioritaire
+    # Prénom du conjoint pour une invitation « couple » (ex. « Marie » → « Jean & Marie Ilunga »)
+    partner_first_name: Mapped[str | None] = mapped_column(String(80))
     display_name: Mapped[str | None] = mapped_column(String(150))
     phone: Mapped[str | None] = mapped_column(String(20), index=True)
     email: Mapped[str | None] = mapped_column(String(255))

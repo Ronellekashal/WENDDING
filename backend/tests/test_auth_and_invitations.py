@@ -115,6 +115,9 @@ def test_create_invitation(client, db):
     ({"events": [{"slug": "soiree-dansante", "seats": 1}, {"slug": "soiree-dansante", "seats": 1}]}, "deux fois"),
     ({"events": [{"slug": "brunch", "seats": 1}]}, "inconnue"),
     ({"guest": {**NEW["guest"], "phone": "0970000111"}}, "international"),
+    ({"kind": "couple"}, "couple vaut 2 places"),
+    ({"kind": "individual"}, "individuelle vaut 1 place"),
+    ({"guest": {**NEW["guest"], "partner_first_name": "Jean"}, "kind": "family"}, "conjoint"),
 ])
 def test_create_invitation_validation(client, db, change, fragment):
     make_user(db)
@@ -122,6 +125,42 @@ def test_create_invitation_validation(client, db, change, fragment):
     assert r.status_code == 422
     if fragment:
         assert fragment in r.text
+
+
+COUPLE = {
+    "guest": {"first_name": "Jean", "partner_first_name": "Marie", "last_name": "Ilunga"},
+    "max_seats": 2,
+    "events": [{"slug": "mariage-civil", "seats": 2}, {"slug": "soiree-dansante", "seats": 2}],
+}
+
+
+def test_couple_invitation(client, db):
+    make_user(db)
+    headers = auth(client)
+    out = create(client, headers, COUPLE)
+    assert out["kind"] == "couple" and out["max_seats"] == 2
+    assert out["guest"]["partner_first_name"] == "Marie"
+    body = client.get(f"/api/v1/invitations/{out['code']}", params={"k": token_of(out["link"])}).json()
+    assert body["display_name"] == "Jean & Marie Ilunga"
+    assert body["greeting"] == "Jean & Marie"
+    assert body["kind"] == "couple"
+
+
+@pytest.mark.parametrize("guest, max_seats, kind, expected", [
+    ({"first_name": "Jean", "last_name": "Ilunga"}, 2, None, ("couple", "M. et Mme Ilunga")),
+    ({"first_name": "Jean", "last_name": "Ilunga", "display_name": "Pasteur et Mme Ilunga"}, 2, "couple",
+     ("couple", "Pasteur et Mme Ilunga")),
+    ({"first_name": "Jean", "last_name": "Ilunga"}, 1, None, ("individual", "Jean Ilunga")),
+    ({"first_name": "Jean", "last_name": "Ilunga"}, 5, None, ("family", "Famille Ilunga")),
+])
+def test_default_kind_and_address(client, db, guest, max_seats, kind, expected):
+    make_user(db)
+    body = {"guest": guest, "max_seats": max_seats, "events": [{"slug": "soiree-dansante", "seats": 1}]}
+    if kind:
+        body["kind"] = kind
+    out = create(client, auth(client), body)
+    view = client.get(f"/api/v1/invitations/{out['code']}", params={"k": token_of(out["link"])}).json()
+    assert (out["kind"], view["display_name"]) == expected
 
 
 # --- Accès de l'invité ----------------------------------------------------------

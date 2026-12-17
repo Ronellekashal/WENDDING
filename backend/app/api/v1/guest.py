@@ -8,7 +8,7 @@ from app.models import Invitation
 from app.schemas.event import EventPublic
 from app.schemas.invitation import GuestEventOut, InvitationGuestOut
 from app.services import invitations as svc
-from app.services.documents import guest_display_name, invitation_pdf, qr_svg
+from app.services.documents import guest_display_name, guest_greeting, invitation_pdf, qr_svg
 
 router = APIRouter(prefix="/invitations", tags=["invité"])
 PRIVATE = {"Cache-Control": "no-store, private", "X-Robots-Tag": "noindex", "Referrer-Policy": "no-referrer"}
@@ -33,6 +33,7 @@ def view(code: str, response: Response, k: str | None = Query(default=None, max_
     events = sorted(inv.events, key=lambda ie: (ie.event.sort_order, ie.event.starts_at))
     return InvitationGuestOut(
         code=inv.code, display_name=guest_display_name(inv), first_name=inv.guest.first_name,
+        greeting=guest_greeting(inv),
         kind=inv.kind, max_seats=inv.max_seats, personal_message=inv.personal_message,
         events=[GuestEventOut(**EventPublic.model_validate(ie.event).model_dump(), seats_allowed=ie.seats_allowed)
                 for ie in events],

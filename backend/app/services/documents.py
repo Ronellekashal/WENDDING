@@ -13,6 +13,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
 from app.core.config import get_settings
+from app.models.enums import InvitationKind
 from app.models import Invitation
 
 FONTS_DIR = Path(__file__).resolve().parent.parent / "assets" / "fonts"
@@ -48,8 +49,27 @@ def qr_png(payload: str, scale: int = 10) -> bytes:
 
 
 def guest_display_name(inv: Invitation) -> str:
+    """Formule d'adresse : celle saisie par l'équipe, sinon selon le type d'invitation."""
     g = inv.guest
-    return g.display_name or f"{g.first_name} {g.last_name}"
+    if g.display_name:
+        return g.display_name
+    if inv.kind is InvitationKind.COUPLE:
+        if g.partner_first_name:
+            return f"{g.first_name} & {g.partner_first_name} {g.last_name}"
+        return f"M. et Mme {g.last_name}"
+    if inv.kind is InvitationKind.FAMILY:
+        return f"Famille {g.last_name}"
+    return f"{g.first_name} {g.last_name}"
+
+
+def guest_greeting(inv: Invitation) -> str:
+    """Prénom(s) pour saluer l'invité sur la page animée : « Jean », « Jean & Marie »…"""
+    g = inv.guest
+    if inv.kind is InvitationKind.COUPLE and g.partner_first_name:
+        return f"{g.first_name} & {g.partner_first_name}"
+    if inv.kind is InvitationKind.INDIVIDUAL:
+        return g.first_name
+    return guest_display_name(inv)
 
 
 def _local(dt: datetime) -> datetime:
@@ -151,7 +171,7 @@ def invitation_pdf(inv: Invitation, payload: str) -> bytes:
     for ie in events:
         ev = ie.event
         c.setFillColor(HexColor((ev.theme or {}).get("primary", "#a8834a")))
-        c.circle(w / 2, y + 5.2 * mm, 0.9 * mm, stroke=0, fill=1)
+        c.circle(w / 2, y + 6.4 * mm, 0.8 * mm, stroke=0, fill=1)
         _centered(c, ev.name, y, "CormorantGaramond-Medium", 14)
         y -= 4.8 * mm
         address = (ev.address or "").replace(", Lubumbashi", "")

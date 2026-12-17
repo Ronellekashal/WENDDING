@@ -16,6 +16,7 @@ class GuestSide(StrEnum):
 
 class InvitationKind(StrEnum):
     INDIVIDUAL = "individual"
+    COUPLE = "couple"
     FAMILY = "family"
 
 

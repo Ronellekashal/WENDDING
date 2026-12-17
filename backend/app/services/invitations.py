@@ -52,6 +52,15 @@ def _issue_access(db: Session, inv: Invitation) -> str:
     return token
 
 
+def default_kind(max_seats: int, has_partner: bool = False) -> InvitationKind:
+    """1 place : individuelle · 2 places ou conjoint nommé : couple · au-delà : famille."""
+    if max_seats > 2:
+        return InvitationKind.FAMILY
+    if max_seats == 2 or has_partner:
+        return InvitationKind.COUPLE
+    return InvitationKind.INDIVIDUAL
+
+
 def create_invitation(
     db: Session, *, guest: Guest, max_seats: int, events: dict[str, int],
     kind: InvitationKind | None = None, personal_message: str | None = None,
@@ -68,10 +77,13 @@ def create_invitation(
             raise InvitationError(
                 f"{found[slug].name} : le nombre de places doit être entre 1 et {max_seats}."
             )
+    kind = kind or default_kind(max_seats, bool(guest.partner_first_name))
+    if kind is InvitationKind.COUPLE and max_seats != 2:
+        raise InvitationError("Une invitation couple vaut 2 places (choisissez « Famille » au-delà).")
     inv = Invitation(
         code=_unique_code(db), access_token_hash="pending-" + secrets.token_hex(16), guest=guest,
         max_seats=max_seats, personal_message=personal_message or None,
-        kind=kind or (InvitationKind.FAMILY if max_seats > 2 else InvitationKind.INDIVIDUAL),
+        kind=kind,
         status=InvitationStatus.GENERATED, created_by_id=created_by_id,
     )
     db.add(inv)

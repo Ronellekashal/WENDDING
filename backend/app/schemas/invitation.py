@@ -42,6 +42,7 @@ class SessionOut(BaseModel):
 class GuestIn(BaseModel):
     first_name: str = Field(min_length=1, max_length=80)
     last_name: str = Field(min_length=1, max_length=80)
+    partner_first_name: str | None = Field(default=None, max_length=80)
     display_name: str | None = Field(default=None, max_length=150)
     phone: str | None = None
     email: EmailStr | None = None
@@ -49,7 +50,7 @@ class GuestIn(BaseModel):
     category: str | None = Field(default=None, max_length=50)
     notes: str | None = Field(default=None, max_length=2000)
 
-    @field_validator("first_name", "last_name", "display_name", "category", mode="before")
+    @field_validator("first_name", "last_name", "partner_first_name", "display_name", "category", mode="before")
     @classmethod
     def _strip(cls, v):
         return v.strip() or None if isinstance(v, str) else v
@@ -88,6 +89,12 @@ class InvitationCreate(BaseModel):
         for e in self.events:
             if e.seats > self.max_seats:
                 raise ValueError("Une cérémonie ne peut pas avoir plus de places que l'invitation.")
+        if self.kind is InvitationKind.COUPLE and self.max_seats != 2:
+            raise ValueError("Une invitation couple vaut 2 places (choisissez « Famille » au-delà).")
+        if self.kind is InvitationKind.INDIVIDUAL and self.max_seats != 1:
+            raise ValueError("Une invitation individuelle vaut 1 place.")
+        if self.guest.partner_first_name and self.kind not in (None, InvitationKind.COUPLE):
+            raise ValueError("Le prénom du conjoint ne s'utilise que pour une invitation couple.")
         return self
 
 
@@ -97,6 +104,7 @@ class GuestOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     first_name: str
     last_name: str
+    partner_first_name: str | None
     display_name: str | None
     phone: str | None
     email: str | None
@@ -140,6 +148,7 @@ class InvitationGuestOut(BaseModel):
     code: str
     display_name: str
     first_name: str
+    greeting: str
     kind: InvitationKind
     max_seats: int
     personal_message: str | None
