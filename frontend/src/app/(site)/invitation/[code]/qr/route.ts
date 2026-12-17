@@ -1,5 +1,8 @@
 import { cleanLink, guestApi } from "@/lib/invitation";
 
+// Laisse le temps à l'API de se réveiller (hébergement gratuit).
+export const maxDuration = 60;
+
 const PRIVATE = { "Cache-Control": "no-store, private", "X-Robots-Tag": "noindex", "Referrer-Policy": "no-referrer" };
 
 /** QR code de l'invité, relayé par le site : l'adresse de l'API reste côté serveur. */

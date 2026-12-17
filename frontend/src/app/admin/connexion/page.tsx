@@ -4,6 +4,9 @@ import { LoginForm } from "@/components/admin/LoginForm";
 import { ApiMissing } from "@/components/admin/ui";
 import { adminFetch, apiConfigured, sessionToken } from "@/lib/admin";
 
+// Laisse le temps à l'API de se réveiller (hébergement gratuit).
+export const maxDuration = 60;
+
 export const metadata: Metadata = { title: "Connexion" };
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ expiree?: string }> }) {

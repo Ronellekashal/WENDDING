@@ -13,7 +13,7 @@ if config.config_file_name is not None:
 
 # L'URL vient de l'environnement, sauf si l'appelant (ex. les tests) en a fourni une.
 if not config.get_main_option("sqlalchemy.url"):
-    config.set_main_option("sqlalchemy.url", get_settings().database_url)
+    config.set_main_option("sqlalchemy.url", get_settings().database_url.replace("%", "%%"))
 
 target_metadata = Base.metadata
 

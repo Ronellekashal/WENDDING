@@ -4,6 +4,9 @@ import { ApiMissing, Notice } from "@/components/admin/ui";
 import { apiConfigured, ROLE_LABEL, requireUser } from "@/lib/admin";
 import type { TeamUser } from "@/lib/types";
 
+// Laisse le temps à l'API de se réveiller (hébergement gratuit).
+export const maxDuration = 60;
+
 export const dynamic = "force-dynamic";
 
 export default async function EspaceLayout({ children }: { children: React.ReactNode }) {

@@ -4,6 +4,9 @@ import { ButtonLink, Ornament } from "@/components/ui";
 import { PHOTOS } from "@/lib/content";
 import { getInvitation } from "@/lib/invitation";
 
+// Laisse le temps à l'API de se réveiller (hébergement gratuit).
+export const maxDuration = 60;
+
 export const dynamic = "force-dynamic";
 
 // Aperçu WhatsApp volontairement générique : le nom de l'invité n'apparaît pas.

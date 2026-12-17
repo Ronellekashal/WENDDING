@@ -30,7 +30,7 @@ export async function adminFetch(path: string, init: RequestInit = {}): Promise<
   const fwd = (await headers()).get("x-forwarded-for");
   if (fwd) h.set("X-Forwarded-For", fwd);
   try {
-    return await fetch(`${API_URL}/api/v1${path}`, { ...init, headers: h, cache: "no-store", signal: AbortSignal.timeout(15000) });
+    return await fetch(`${API_URL}/api/v1${path}`, { ...init, headers: h, cache: "no-store", signal: AbortSignal.timeout(45000) });
   } catch {
     return null;
   }

@@ -1,5 +1,8 @@
 import { cleanLink, guestApi } from "@/lib/invitation";
 
+// Laisse le temps à l'API de se réveiller (hébergement gratuit).
+export const maxDuration = 60;
+
 const PRIVATE = { "Cache-Control": "no-store, private", "X-Robots-Tag": "noindex", "Referrer-Policy": "no-referrer" };
 
 /** Faire-part PDF de l'invité, relayé par le site. */

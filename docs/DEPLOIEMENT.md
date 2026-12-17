@@ -24,20 +24,25 @@ Chaque push sur la branche principale redéploie automatiquement le site.
 
 ## Étape 2 — L'API et la base (nécessaires à partir des invitations, phase 3)
 
-Plusieurs options conviennent. Une base PostgreSQL gérée s'occupe des sauvegardes :
+### Avec Render (le plus simple : fichier `render.yaml` fourni)
+
+1. Sur [render.com](https://render.com), créer un compte (« Sign up with GitHub ») et autoriser l'accès au dépôt `WENDDING`.
+2. **New → Blueprint**, choisir le dépôt `WENDDING`. Render lit `render.yaml` et propose : la base `he2027-db` et l'API `he2027-api` (région Francfort).
+3. Render demande deux valeurs : `PUBLIC_BASE_URL` et `CORS_ORIGINS`. Mettre dans les deux l'adresse du site Vercel, sans `/` final (ex. `https://wendding.vercel.app`).
+4. **Apply**. Le premier déploiement prend quelques minutes ; les migrations et les cérémonies sont chargées automatiquement au démarrage. Vérifier `https://<adresse-de-l-api>.onrender.com/health` → `{"status":"ok","database":"ok"}`.
+5. Sur Vercel : **Settings → Environment Variables**, ajouter `API_URL` = l'adresse de l'API (ex. `https://he2027-api.onrender.com`), puis **Deployments → Redeploy**.
+6. Créer le compte administrateur (voir plus bas), puis se connecter sur `https://<site>/admin`.
+
+**Formule gratuite** (réglage actuel de `render.yaml`) : l'API s'endort après 15 min sans visite (réveil ~1 min) et la base gratuite expire au bout de 30 jours. Avant d'envoyer les vraies invitations, passer l'API en « Starter » et la base en « Basic » dans le tableau de bord Render (les données sont conservées).
+
+### Autres hébergeurs
 
 | Service | API (FastAPI) | Base PostgreSQL |
 |---|---|---|
-| Render | Web Service, dossier `backend`, Dockerfile fourni | Render PostgreSQL |
 | Railway | Service depuis le dépôt, dossier `backend` | Plugin PostgreSQL |
 | VPS (OVH, Hetzner…) | `docker compose up -d` | Inclus dans le compose (prévoir les sauvegardes) |
 
-Au démarrage de l'API :
-
-```bash
-alembic upgrade head
-python -m app.cli seed
-```
+L'image Docker de l'API applique les migrations et charge les données de base à chaque démarrage (`alembic upgrade head && python -m app.cli seed`, relançable sans doublons).
 
 Variables à définir : `DATABASE_URL`, `SECRET_KEY` (longue et aléatoire), `PUBLIC_BASE_URL` (adresse du site), `CORS_ORIGINS`.
 

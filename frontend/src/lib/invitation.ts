@@ -24,7 +24,8 @@ export async function guestApi(code: string, k: string, suffix = "", track = fal
   try {
     return await fetch(`${API_URL}/api/v1/invitations/${encodeURIComponent(code)}${suffix}?${params}`, {
       cache: "no-store",
-      signal: AbortSignal.timeout(suffix === "/pdf" ? 15000 : 5000),
+      // Généreux : un serveur gratuit endormi met jusqu'à une minute à se réveiller.
+      signal: AbortSignal.timeout(45000),
     });
   } catch {
     return null;
