@@ -26,6 +26,9 @@ class Invitation(Base):
     id: Mapped[uuid.UUID] = uuid_pk()
     code: Mapped[str] = mapped_column(String(12), unique=True, nullable=False)
     access_token_hash: Mapped[str] = mapped_column(String(64), unique=True, nullable=False)
+    # Le même jeton, chiffré (Fernet, clé dérivée de SECRET_KEY) : permet à l'équipe de
+    # retrouver le lien pour le renvoyer, sans jamais le stocker en clair.
+    access_token_encrypted: Mapped[str | None] = mapped_column(Text)
     guest_id: Mapped[uuid.UUID] = mapped_column(
         ForeignKey("guests.id", ondelete="CASCADE"), unique=True, nullable=False
     )
