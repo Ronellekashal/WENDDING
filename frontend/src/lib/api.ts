@@ -2,9 +2,14 @@ import "server-only";
 import { FALLBACK_EVENTS, FALLBACK_SETTINGS } from "./fallback";
 import type { PublicSettings, WeddingEvent } from "./types";
 
-const API_URL = process.env.API_URL ?? "http://localhost:8000";
+/**
+ * Adresse de l'API. Sur Vercel sans API_URL (site seul, avant la phase 3), aucune requête n'est faite :
+ * le site affiche directement les données par défaut de fallback.ts.
+ */
+const API_URL = process.env.API_URL ?? (process.env.VERCEL ? null : "http://localhost:8000");
 
 async function getJson<T>(path: string): Promise<T | null> {
+  if (!API_URL) return null;
   try {
     const res = await fetch(`${API_URL}${path}`, {
       next: { revalidate: 60 }, // les modifications de l'administration apparaissent en moins d'une minute

@@ -5,13 +5,20 @@
 Le site fonctionne sans le backend : il affiche alors les données par défaut (cérémonies, horaires, lieux, thèmes).
 L'hébergement recommandé est **Vercel** : gratuit pour ce volume, rapide, avec HTTPS automatique.
 
-1. Créer un compte sur vercel.com avec le compte GitHub qui possède le dépôt.
-2. *Add New → Project*, choisir le dépôt, puis **Root Directory : `frontend`**.
-3. Variables d'environnement (facultatives au début) :
-   - `SITE_URL` : l'adresse définitive du site, par exemple `https://herve-esther.com`.
-   - `API_URL` : l'adresse de l'API, une fois celle-ci déployée (étape 2).
-4. *Deploy*. Le site est en ligne sur `https://<projet>.vercel.app`.
-5. Nom de domaine : *Settings → Domains*, ajouter le domaine acheté, puis suivre les instructions DNS.
+1. Aller sur **vercel.com** → *Sign Up* → *Continue with GitHub*, avec le compte **ronellekashal** (propriétaire du dépôt WENDDING). Choisir l'offre gratuite *Hobby*.
+2. *Add New… → Project* → dans la liste, **Import** à côté de `WENDDING`.
+   Si le dépôt n'apparaît pas : *Adjust GitHub App Permissions* et autoriser Vercel sur WENDDING.
+3. Avant de cliquer sur *Deploy* :
+   - **Root Directory** : *Edit* → choisir **`frontend`** (indispensable).
+   - Framework Preset : *Next.js* (détecté automatiquement). Ne rien changer aux commandes.
+   - Environment Variables : **rien à ajouter pour l'instant**.
+4. *Deploy*. Après 1 à 2 minutes, le site est en ligne sur `https://<projet>.vercel.app`.
+5. Nom de domaine (plus tard) : *Settings → Domains*, ajouter le domaine acheté, suivre les instructions DNS,
+   puis ajouter la variable `SITE_URL` = `https://le-domaine` et redéployer.
+
+Sans variable, le site utilise automatiquement son adresse Vercel pour les aperçus WhatsApp (photo du couple),
+et affiche les données par défaut des cérémonies sans contacter d'API.
+`API_URL` ne sera à renseigner qu'une fois l'API déployée (étape 2).
 
 Chaque push sur la branche principale redéploie automatiquement le site.
 
@@ -38,7 +45,7 @@ Une fois l'API en ligne, renseigner son adresse dans la variable `API_URL` du si
 
 ## Avant d'annoncer le site
 
-- [ ] Photos des mariés (`frontend/public/images/` + `src/lib/content.ts`).
+- [x] Photos des mariés (45 photos, séances en blanc et en noir).
 - [ ] Textes de « Notre histoire », puis `STORY_IS_DRAFT = false`.
 - [ ] Coordonnées GPS vérifiées des deux lieux (`set-location`).
 - [ ] Nom de domaine.

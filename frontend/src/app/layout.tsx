@@ -10,7 +10,15 @@ const cormorant = Cormorant_Garamond({
 });
 const jost = Jost({ subsets: ["latin"], weight: ["300", "400", "500"], variable: "--font-jost" });
 
-const SITE_URL = process.env.SITE_URL ?? "http://localhost:3000";
+/**
+ * Adresse publique du site, nécessaire aux aperçus WhatsApp (og:image en URL absolue).
+ * Ordre : SITE_URL (domaine définitif), puis l'adresse de production fournie par Vercel.
+ */
+const SITE_URL =
+  process.env.SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : undefined) ??
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined) ??
+  "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
