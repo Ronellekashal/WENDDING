@@ -6,7 +6,7 @@ import type { PublicSettings, WeddingEvent } from "./types";
  * Adresse de l'API. Sur Vercel sans API_URL (site seul, avant la phase 3), aucune requête n'est faite :
  * le site affiche directement les données par défaut de fallback.ts.
  */
-const API_URL = process.env.API_URL ?? (process.env.VERCEL ? null : "http://localhost:8000");
+export const API_URL = process.env.API_URL ?? (process.env.VERCEL ? null : "http://localhost:8000");
 
 async function getJson<T>(path: string): Promise<T | null> {
   if (!API_URL) return null;

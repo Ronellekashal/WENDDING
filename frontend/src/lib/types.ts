@@ -27,3 +27,17 @@ export type WeddingEvent = {
 };
 
 export type PublicSettings = Record<string, unknown>;
+
+export type InvitationKind = "individual" | "couple" | "family";
+
+/** Faire-part personnel tel que l'invité le voit (jamais de téléphone ni de notes). */
+export type GuestInvitation = {
+  code: string;
+  display_name: string;
+  first_name: string;
+  greeting: string;
+  kind: InvitationKind;
+  max_seats: number;
+  personal_message: string | null;
+  events: (WeddingEvent & { seats_allowed: number })[];
+};

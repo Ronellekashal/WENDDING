@@ -5,13 +5,21 @@ import type { WeddingEvent } from "@/lib/types";
 /** Carte d'une cérémonie, dans sa propre identité visuelle. */
 const MOMENT = { civil: "Le matin", religious: "À midi", party: "Le soir" } as const;
 
-export function EventCard({ event }: { event: WeddingEvent }) {
+export const MOMENTS = MOMENT;
+
+/** Couleurs de la carte selon la cérémonie (fond, texte, accent, filet). */
+export function eventLook(event: WeddingEvent) {
   const t = event.theme;
-  const looks = {
+  return {
     civil: { bg: t.primary, fg: "#FBEFF0", accent: t.accent, line: "rgba(242,215,217,0.35)" },
     religious: { bg: t.background, fg: t.text, accent: t.primary, line: "rgba(184,151,90,0.4)" },
     party: { bg: t.background, fg: t.text, accent: t.secondary, line: "rgba(201,165,92,0.35)" },
   }[event.kind];
+}
+
+export function EventCard({ event }: { event: WeddingEvent }) {
+  const t = event.theme;
+  const looks = eventLook(event);
 
   return (
     <Link

@@ -31,7 +31,7 @@ export function InvitationLookup() {
       <p role="status" className="mt-4 min-h-12 text-sm">
         {state === "invalid" && <span className="text-bordeaux">Ce code ne semble pas valide. Il a la forme HE2027-XXXXX.</span>}
         {state === "soon" && (
-          <span>Merci ! Les invitations personnelles ouvrent très bientôt. Conservez précieusement le lien reçu sur WhatsApp : c&apos;est lui qui ouvrira votre faire-part.</span>
+          <span>Merci ! Pour ouvrir votre faire-part, utilisez le lien complet reçu sur WhatsApp : il contient la clé personnelle de votre invitation. Le code seul ne suffit pas, pour protéger vos informations.</span>
         )}
       </p>
     </form>
